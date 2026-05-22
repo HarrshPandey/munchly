@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munchly 🍿 — Snack Happy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --peach: #FF8C61;
+  --yellow: #FFD166;
+  --mint: #06D6A0;
+  --pink: #FF6B9D;
+  --lavender: #C77DFF;
+  --cream: #FFF8F0;
+  --dark: #2D1B00;
+  --card-bg: #FFFDF8;
+  --shadow: 0 8px 32px rgba(255,140,97,0.15);
+  --shadow-hover: 0 16px 48px rgba(255,140,97,0.28);
+  --radius: 24px;
+  --radius-sm: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* BG DECO */
+body::before {
+  content: "🍿 🍭 🥨 🍬 🧀 🍫 🥜 🍪 🍩 🧁 🍿 🍭 🥨 🍬 🧀 🍫 🥜 🍪 🍩 🧁 🍿 🍭 🥨 🍬 🧀 🍫 🥜 🍪";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  font-size: 2rem;
+  opacity: 0.04;
+  word-break: break-all;
+  line-height: 3.5rem;
+  letter-spacing: 1.5rem;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,248,240,0.92);
+  backdrop-filter: blur(12px);
+  padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 3px solid var(--yellow);
+  box-shadow: 0 4px 24px rgba(255,209,102,0.2);
+}
+
+.logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--peach);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.logo span { color: var(--pink); }
+
+.nav-right { display: flex; gap: 12px; align-items: center; }
+
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  border-radius: 50px;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  transition: transform 0.12s, box-shadow 0.12s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:active { transform: scale(0.93); }
+.btn-primary { background: var(--peach); color: white; box-shadow: 0 4px 14px rgba(255,140,97,0.4); }
+.btn-primary:hover { box-shadow: 0 6px 20px rgba(255,140,97,0.55); transform: translateY(-2px); }
+.btn-secondary { background: var(--yellow); color: var(--dark); box-shadow: 0 4px 14px rgba(255,209,102,0.4); }
+.btn-secondary:hover { transform: translateY(-2px); }
+.btn-mint { background: var(--mint); color: white; box-shadow: 0 4px 14px rgba(6,214,160,0.35); }
+.btn-mint:hover { transform: translateY(-2px); }
+.btn-pink { background: var(--pink); color: white; box-shadow: 0 4px 14px rgba(255,107,157,0.35); }
+.btn-danger { background: #FF4757; color: white; }
+.btn-sm { padding: 6px 14px; font-size: 0.82rem; }
+.btn-icon { padding: 10px 14px; }
+
+.cart-btn { position: relative; }
+.cart-badge {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--pink); color: white;
+  border-radius: 50%; width: 22px; height: 22px;
+  font-size: 0.72rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s cubic-bezier(.36,.07,.19,.97);
+}
+.cart-badge.jiggle { animation: jiggle 0.4s ease; }
+@keyframes jiggle {
+  0%,100%{transform:rotate(0deg)} 20%{transform:rotate(-15deg)} 40%{transform:rotate(15deg)} 60%{transform:rotate(-10deg)} 80%{transform:rotate(10deg)}
+}
+
+/* HERO */
+.hero {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 64px 24px 48px;
+}
+.hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--dark);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.hero h1 span { color: var(--peach); }
+.hero p { font-size: 1.2rem; color: #7A5C3A; max-width: 480px; margin: 0 auto 28px; font-weight: 600; }
+.hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+.tag {
+  background: white;
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2px solid;
+}
+
+/* MAIN CONTENT */
+main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
+
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: var(--dark);
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* PRODUCT GRID */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 22px 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s;
+  position: relative;
+  border: 3px solid transparent;
+  cursor: default;
+}
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--yellow);
+}
+
+.product-emoji {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 12px;
+  transition: transform 0.3s;
+}
+.product-card:hover .product-emoji { transform: rotate(-8deg) scale(1.1); }
+
+.flavor-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.product-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+  color: var(--dark);
+}
+.product-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--peach);
+  margin-bottom: 14px;
+}
+
+.qty-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.qty-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--yellow);
+  background: var(--yellow);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.1s;
+  color: var(--dark);
+}
+.qty-btn:active { transform: scale(0.85); }
+.qty-val { font-weight: 800; font-size: 1rem; min-width: 20px; text-align: center; }
+
+.card-actions { display: flex; gap: 8px; }
+
+.edit-delete { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+.edit-delete.hidden { display: none; }
+
+/* ADMIN PANEL */
+.admin-panel {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow);
+  border: 3px solid var(--lavender);
+  display: none;
+}
+.admin-panel.open { display: block; animation: slideDown 0.3s ease; }
+@keyframes slideDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+
+.admin-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.admin-tab {
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 2px solid #E0D0F0;
+  background: white;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+}
+.admin-tab.active { background: var(--lavender); color: white; border-color: var(--lavender); }
+
+.admin-form { display: grid; gap: 14px; }
+.admin-form.two-col { grid-template-columns: 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-weight: 700; font-size: 0.88rem; color: #7A5C3A; }
+.form-group input, .form-group select, .form-group textarea {
+  border: 2px solid #E8D8C8;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--cream);
+  color: var(--dark);
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--lavender); }
+
+.promo-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.promo-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  border: 2px solid #E8D8C8;
+}
+.promo-code-label { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--mint); }
+.promo-desc { font-size: 0.85rem; color: #7A5C3A; font-weight: 600; }
+
+/* CART DRAWER */
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(45,27,0,0.4);
+  z-index: 200;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(420px, 100vw);
+  background: var(--cream);
+  z-index: 201;
+  box-shadow: -8px 0 48px rgba(45,27,0,0.18);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(.34,1.1,.64,1);
+}
+.cart-drawer.open { transform: translateX(0); }
+
+.cart-header {
+  padding: 24px;
+  border-bottom: 3px solid var(--yellow);
+  display: flex; align-items: center; justify-content: space-between;
+  background: white;
+}
+.cart-header h2 { font-family: 'Fredoka One', cursive; font-size: 1.6rem; }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cart-item {
+  display: flex; align-items: center; gap: 14px;
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  box-shadow: 0 2px 12px rgba(255,140,97,0.1);
+  animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+.cart-item-emoji { font-size: 2rem; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 800; font-size: 0.95rem; }
+.cart-item-price { color: var(--peach); font-weight: 700; font-size: 0.9rem; }
+.cart-item-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.remove-btn { color: #FF4757; cursor: pointer; font-size: 1.2rem; background: none; border: none; padding: 4px; border-radius: 50%; transition: transform 0.2s; }
+.remove-btn:hover { transform: scale(1.2); }
+
+.cart-footer {
+  padding: 20px 24px;
+  border-top: 3px solid var(--yellow);
+  background: white;
+}
+.promo-input-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.promo-input-row input {
+  flex: 1;
+  border: 2px solid #E8D8C8;
+  border-radius: 50px;
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  outline: none;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  background: var(--cream);
+}
+.promo-msg { font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; min-height: 18px; }
+.promo-msg.success { color: var(--mint); }
+.promo-msg.error { color: #FF4757; }
+
+.cart-totals { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem; }
+.total-row.grand { font-size: 1.2rem; color: var(--peach); border-top: 2px dashed #E8D8C8; padding-top: 10px; margin-top: 4px; }
+.discount-row { color: var(--mint); }
+
+.cart-empty { text-align: center; padding: 60px 20px; color: #B08060; }
+.cart-empty .empty-icon { font-size: 5rem; display: block; margin-bottom: 12px; }
+
+/* CHECKOUT MODAL */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(45,27,0,0.5);
+  z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 20px;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(45,27,0,0.3);
+  transform: scale(0.85);
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-overlay.open .modal { transform: scale(1); }
+.modal h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 6px; }
+.modal-sub { color: #7A5C3A; font-size: 0.9rem; margin-bottom: 24px; font-weight: 600; }
+
+/* PAYMENT TABS */
+.pay-tabs { display: flex; gap: 0; margin-bottom: 24px; border: 2px solid #E8D8C8; border-radius: var(--radius-sm); overflow: hidden; }
+.pay-tab {
+  flex: 1; padding: 12px 8px;
+  border: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 0.88rem;
+  background: white;
+  transition: all 0.2s;
+  color: #7A5C3A;
+}
+.pay-tab.active { background: var(--peach); color: white; }
+.pay-content { display: none; }
+.pay-content.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+
+/* CARD FLIP */
+.card-visual-wrap {
+  perspective: 800px;
+  margin-bottom: 20px;
+  height: 170px;
+}
+.card-visual {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+  border-radius: 16px;
+}
+.card-visual.flipped { transform: rotateY(180deg); }
+.card-face {
+  position: absolute; inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px;
+  color: white;
+}
+.card-front { background: linear-gradient(135deg, var(--peach), var(--pink)); }
+.card-back { background: linear-gradient(135deg, var(--dark), #5C3A10); transform: rotateY(180deg); }
+.card-chip { width: 40px; height: 30px; background: rgba(255,255,255,0.35); border-radius: 6px; }
+.card-number-display { font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; font-family: monospace; }
+.card-info-row { display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.9; }
+.card-back-strip { background: rgba(255,255,255,0.15); height: 40px; border-radius: 4px; margin: 16px 0; }
+.cvv-display { background: white; color: var(--dark); border-radius: 4px; padding: 4px 12px; font-weight: 800; text-align: right; font-family: monospace; }
+
+.pay-form { display: flex; flex-direction: column; gap: 12px; }
+.bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.bank-option {
+  border: 2px solid #E8D8C8;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  background: var(--cream);
+}
+.bank-option:hover, .bank-option.selected { border-color: var(--peach); background: #FFF0E8; color: var(--peach); }
+
+.qr-placeholder {
+  width: 140px; height: 140px;
+  background: repeating-conic-gradient(var(--dark) 0% 25%, white 0% 50%) 0 0 / 12px 12px;
+  margin: 12px auto;
+  border-radius: 8px;
+  border: 4px solid var(--dark);
+}
+.upi-input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.upi-input-row input { flex: 1; }
+
+/* SUCCESS */
+#successModal { display: none; }
+#successModal.open { display: flex; }
+.success-content { text-align: center; }
+.confetti-area { font-size: 2.5rem; letter-spacing: 8px; display: block; margin-bottom: 12px; animation: bounce 0.6s infinite alternate; }
+@keyframes bounce { from{transform:translateY(0)} to{transform:translateY(-10px)} }
+.success-icon { font-size: 5rem; display: block; }
+.success-title { font-family: 'Fredoka One', cursive; font-size: 2.2rem; color: var(--mint); margin: 12px 0 8px; }
+
+/* ORDER SUMMARY */
+.order-summary {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border: 3px solid var(--mint);
+  display: none;
+  animation: slideDown 0.4s ease;
+}
+.order-summary.open { display: block; }
+.order-id { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--lavender); margin-bottom: 16px; }
+.order-items-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.order-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--cream); border-radius: var(--radius-sm); }
+.order-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.order-meta-item { background: var(--cream); border-radius: var(--radius-sm); padding: 12px 16px; }
+.order-meta-label { font-size: 0.75rem; color: #7A5C3A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.order-meta-value { font-weight: 800; font-size: 1rem; margin-top: 4px; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--dark); color: white;
+  padding: 12px 24px; border-radius: 50px;
+  font-weight: 700; font-size: 0.95rem;
+  z-index: 500;
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+  nav { padding: 12px 16px; }
+  .logo { font-size: 1.5rem; }
+  .hero h1 { font-size: 2.8rem; }
+  .admin-form.two-col { grid-template-columns: 1fr; }
+  .order-meta { grid-template-columns: 1fr; }
+  .modal { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Munch<span>ly</span> 🍿</a>
+  <div class="nav-right">
+    <button class="btn btn-secondary btn-sm" onclick="toggleAdmin()">⚙️ Admin</button>
+    <button class="btn btn-primary btn-icon cart-btn" onclick="openCart()">
+      🛒 Cart
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Snack <span>Happy.</span><br>Munch Always.</h1>
+  <p>Crunchy, chewy, gooey — life's too short for boring snacks 🎉</p>
+  <div class="hero-tags">
+    <span class="tag" style="color:var(--peach);border-color:var(--peach);">🔥 Hot & Spicy</span>
+    <span class="tag" style="color:var(--mint);border-color:var(--mint);">🌿 Guilt-Free</span>
+    <span class="tag" style="color:var(--pink);border-color:var(--pink);">🍭 Sweet Treats</span>
+    <span class="tag" style="color:var(--lavender);border-color:var(--lavender);">✨ Fan Faves</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="section-title">⚙️ Admin Dashboard</div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchAdminTab('products')">🛍️ Products</button>
+    <button class="admin-tab" onclick="switchAdminTab('promos')">🏷️ Promo Codes</button>
+  </div>
+
+  <!-- Products Tab -->
+  <div id="adminProducts">
+    <div style="font-weight:800;font-size:1rem;margin-bottom:16px;color:#7A5C3A;">Add New Snack</div>
+    <div class="admin-form two-col" id="productForm">
+      <div class="form-group"><label>Product Name</label><input id="pName" placeholder="e.g. Chili Lime Chips"></div>
+      <div class="form-group"><label>Price (₹)</label><input id="pPrice" type="number" placeholder="99"></div>
+      <div class="form-group"><label>Flavor Tag</label><input id="pFlavor" placeholder="e.g. Spicy, Sweet"></div>
+      <div class="form-group"><label>Tag Color</label>
+        <select id="pColor">
+          <option value="var(--peach),#FFF0E8">🍊 Peachy Orange</option>
+          <option value="var(--pink),#FFE8F2">🍓 Strawberry Pink</option>
+          <option value="var(--mint),#E8FFF8">🌿 Minty Green</option>
+          <option value="var(--yellow),#FFFBE8">🍋 Butter Yellow</option>
+          <option value="var(--lavender),#F5E8FF">💜 Lavender</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Emoji</label><input id="pEmoji" placeholder="🍟" maxlength="4"></div>
+      <div class="form-group"><label>Stock</label><input id="pStock" type="number" placeholder="50"></div>
+    </div>
+    <button class="btn btn-mint" style="margin-top:16px;" onclick="addProduct()">+ Add Snack</button>
+  </div>
+
+  <!-- Promos Tab -->
+  <div id="adminPromos" style="display:none;">
+    <div style="font-weight:800;margin-bottom:16px;color:#7A5C3A;">Create Promo Code</div>
+    <div class="admin-form two-col">
+      <div class="form-group"><label>Code</label><input id="promoCode" placeholder="MUNCH20" style="text-transform:uppercase;"></div>
+      <div class="form-group"><label>Discount Type</label>
+        <select id="promoType"><option value="percent">Percent (%)</option><option value="flat">Flat (₹)</option></select>
+      </div>
+      <div class="form-group"><label>Value</label><input id="promoValue" type="number" placeholder="20"></div>
+      <div class="form-group"><label>Description</label><input id="promoDesc" placeholder="20% off everything"></div>
+    </div>
+    <button class="btn btn-mint" style="margin-top:16px;" onclick="addPromo()">+ Create Code</button>
+    <div class="promo-list" id="promoList"></div>
+  </div>
+</div>
+
+<!-- PRODUCT CATALOG -->
+<div class="section-title">🛍️ Our Snacks</div>
+<div class="product-grid" id="productGrid"></div>
+
+<!-- ORDER SUMMARY -->
+<div class="order-summary" id="orderSummary">
+  <div class="section-title" style="color:var(--mint);">🎉 Order Placed!</div>
+  <div class="order-id" id="orderId"></div>
+  <div class="order-items-list" id="orderItemsList"></div>
+  <div class="order-meta" id="orderMeta"></div>
+</div>
+
+</main>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <button class="btn btn-secondary btn-sm" onclick="closeCart()">✕ Close</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="promo-input-row">
+      <input id="promoInput" placeholder="PROMO CODE" oninput="this.value=this.value.toUpperCase()">
+      <button class="btn btn-mint btn-sm" onclick="applyPromo()">Apply</button>
+    </div>
+    <div class="promo-msg" id="promoMsg"></div>
+    <div class="cart-totals" id="cartTotals"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;" onclick="openCheckout()">Checkout 🎉</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <h2>💳 Checkout</h2>
+    <div class="modal-sub">Choose your payment method</div>
+    <div class="pay-tabs">
+      <button class="pay-tab active" onclick="switchPayTab('card')">💳 Card</button>
+      <button class="pay-tab" onclick="switchPayTab('netbanking')">🏦 Net Banking</button>
+      <button class="pay-tab" onclick="switchPayTab('upi')">📱 UPI</button>
+    </div>
+
+    <!-- Card -->
+    <div class="pay-content active" id="payCard">
+      <div class="card-visual-wrap">
+        <div class="card-visual" id="cardVisual">
+          <div class="card-face card-front">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="card-chip"></div>
+              <span style="font-size:1.5rem;">💳</span>
+            </div>
+            <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+            <div class="card-info-row">
+              <div><div style="font-size:0.65rem;opacity:0.7;">CARDHOLDER</div><div id="cardNameDisplay">YOUR NAME</div></div>
+              <div><div style="font-size:0.65rem;opacity:0.7;">EXPIRES</div><div id="cardExpDisplay">MM/YY</div></div>
+            </div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-back-strip"></div>
+            <div class="cvv-display" id="cvvDisplay">•••</div>
+            <div style="opacity:0.6;font-size:0.75rem;margin-top:12px;">Munchly Secure Pay</div>
+          </div>
+        </div>
+      </div>
+      <div class="pay-form">
+        <div class="form-group"><label>Card Number</label>
+          <input id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19"
+            oninput="formatCardNum(this)" onfocus="flipCard(false)">
+        </div>
+        <div class="form-group"><label>Cardholder Name</label>
+          <input id="cardName" placeholder="Full Name" oninput="document.getElementById('cardNameDisplay').textContent=this.value.toUpperCase()||'YOUR NAME'" onfocus="flipCard(false)">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group"><label>Expiry</label>
+            <input id="cardExp" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this);document.getElementById('cardExpDisplay').textContent=this.value||'MM/YY'" onfocus="flipCard(false)">
+          </div>
+          <div class="form-group"><label>CVV</label>
+            <input id="cardCvv" placeholder="•••" maxlength="3" type="password"
+              oninput="document.getElementById('cvvDisplay').textContent=this.value||'•••'" onfocus="flipCard(true)" onblur="flipCard(false)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Net Banking -->
+    <div class="pay-content" id="payNetbanking">
+      <div style="font-weight:700;margin-bottom:8px;">Select your bank</div>
+      <div class="bank-grid" id="bankGrid"></div>
+    </div>
+
+    <!-- UPI -->
+    <div class="pay-content" id="payUpi">
+      <div style="text-align:center;">
+        <div class="qr-placeholder"></div>
+        <div style="font-size:0.8rem;color:#7A5C3A;font-weight:700;margin-bottom:16px;">Scan with any UPI app</div>
+      </div>
+      <div class="upi-input-row">
+        <div class="form-group" style="flex:1;margin:0;"><label>Or enter UPI ID</label>
+          <input id="upiId" placeholder="yourname@upi">
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:2px dashed #E8D8C8;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:16px;">
+        <span>Total:</span><span style="color:var(--peach);" id="checkoutTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.1rem;" onclick="processPayment()">Pay Now 🎉</button>
+    </div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:10px;background:#f0e8e0;" onclick="closeCheckout()">Cancel</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal success-content">
+    <span class="confetti-area">🎊 🎉 🥳 🎊 🎉</span>
+    <span class="success-icon">🎁</span>
+    <div class="success-title">Order Placed!</div>
+    <p style="color:#7A5C3A;font-weight:700;margin-bottom:24px;">Your snacks are on their way! 🚀</p>
+    <button class="btn btn-mint" style="width:100%;justify-content:center;" onclick="closeSuccess()">View Order Summary 📋</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ======== STATE ========
+let products = JSON.parse(localStorage.getItem('munchly_products') || 'null') || [
+  {id:1,name:"Chili Lime Chips",price:99,flavor:"Spicy",color:"var(--peach),#FFF0E8",emoji:"🌶️",stock:50},
+  {id:2,name:"Butter Popcorn",price:79,flavor:"Buttery",color:"var(--yellow),#FFFBE8",emoji:"🍿",stock:80},
+  {id:3,name:"Strawberry Gummies",price:129,flavor:"Sweet",color:"var(--pink),#FFE8F2",emoji:"🍓",stock:40},
+  {id:4,name:"Sea Salt Pretzels",price:89,flavor:"Salty",color:"var(--mint),#E8FFF8",emoji:"🥨",stock:60},
+  {id:5,name:"Dark Choco Bites",price:149,flavor:"Rich",color:"var(--lavender),#F5E8FF",emoji:"🍫",stock:35},
+  {id:6,name:"Mango Chili Mix",price:109,flavor:"Tangy",color:"var(--peach),#FFF0E8",emoji:"🥭",stock:45},
+];
+let promos = JSON.parse(localStorage.getItem('munchly_promos') || 'null') || [
+  {code:"MUNCH10",type:"percent",value:10,desc:"10% off sitewide"},
+  {code:"FIRST50",type:"flat",value:50,desc:"₹50 off your first order"},
+];
+let cart = {};
+let appliedPromo = null;
+let selectedBank = null;
+let activePayTab = 'card';
+let lastOrder = null;
+let editingId = null;
+
+const banks = ["SBI","HDFC","ICICI","Axis Bank","Kotak","PNB","Yes Bank","IDFC First"];
+
+function saveProducts() { localStorage.setItem('munchly_products', JSON.stringify(products)); }
+function savePromos() { localStorage.setItem('munchly_promos', JSON.stringify(promos)); }
+
+// ======== RENDER PRODUCTS ========
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  const adminOpen = document.getElementById('adminPanel').classList.contains('open');
+  products.forEach(p => {
+    const qty = cart[p.id] || 0;
+    const [tc, bg] = p.color.split(',');
+    const div = document.createElement('div');
+    div.className = 'product-card';
+    div.innerHTML = `
+      <div class="edit-delete${adminOpen?'':' hidden'}">
+        <button class="btn btn-secondary btn-sm btn-icon" onclick="editProduct(${p.id})" title="Edit">✏️</button>
+        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteProduct(${p.id})" title="Delete">🗑️</button>
+      </div>
+      <span class="product-emoji">${p.emoji}</span>
+      <span class="flavor-tag" style="color:${tc};background:${bg};">${p.flavor}</span>
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">₹${p.price}</div>
+      <div class="qty-row">
+        <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+        <span class="qty-val" id="qty_${p.id}">${qty}</span>
+        <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="addToCart(${p.id})">Add to Cart 🛒</button>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function changeQty(id, delta) {
+  const qty = Math.max(0, (cart[id] || 0) + delta);
+  if (qty === 0) delete cart[id]; else cart[id] = qty;
+  const el = document.getElementById('qty_' + id);
+  if (el) el.textContent = qty;
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const qty = (cart[id] || 0) + 1;
+  cart[id] = Math.max(qty, 1);
+  const el = document.getElementById('qty_' + id);
+  if (el) el.textContent = cart[id];
+  updateCartBadge(true);
+  showToast(`${p.emoji} ${p.name} added!`);
+}
+
+function updateCartBadge(jiggle=false) {
+  const total = Object.values(cart).reduce((a,b) => a+b, 0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = total;
+  if (jiggle) {
+    badge.classList.remove('jiggle');
+    void badge.offsetWidth;
+    badge.classList.add('jiggle');
+  }
+}
+
+// ======== CART DRAWER ========
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  renderCart();
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const totalsDiv = document.getElementById('cartTotals');
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+
+  if (ids.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><span class="empty-icon">🛒</span><div style="font-family:'Fredoka One',cursive;font-size:1.4rem;">Your cart is empty!</div><div style="margin-top:8px;">Go grab some snacks 🍿</div></div>`;
+    totalsDiv.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = '';
+  let subtotal = 0;
+  ids.forEach(id => {
+    const p = products.find(x => x.id == id);
+    if (!p) return;
+    const qty = cart[id];
+    const lineTotal = p.price * qty;
+    subtotal += lineTotal;
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-emoji">${p.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">₹${p.price} each</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="cartChangeQty(${p.id},-1)">−</button>
+          <span>${qty}</span>
+          <button class="qty-btn" onclick="cartChangeQty(${p.id},1)">+</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:800;color:var(--peach);">₹${lineTotal}</div>
+        <button class="remove-btn" onclick="removeFromCart(${p.id})">✕</button>
+      </div>`;
+    container.appendChild(div);
+  });
+
+  let discount = 0;
+  if (appliedPromo) {
+    if (appliedPromo.type === 'percent') discount = Math.round(subtotal * appliedPromo.value / 100);
+    else discount = Math.min(appliedPromo.value, subtotal);
+  }
+  const total = subtotal - discount;
+
+  let html = `<div class="total-row"><span>Subtotal</span><span>₹${subtotal}</span></div>`;
+  if (discount > 0) html += `<div class="total-row discount-row"><span>🏷️ Promo (${appliedPromo.code})</span><span>-₹${discount}</span></div>`;
+  html += `<div class="total-row grand"><span>Total</span><span>₹${total}</span></div>`;
+  totalsDiv.innerHTML = html;
+  document.getElementById('checkoutTotal').textContent = '₹' + total;
+}
+
+function cartChangeQty(id, delta) {
+  const newQty = (cart[id] || 0) + delta;
+  if (newQty <= 0) delete cart[id]; else cart[id] = newQty;
+  const el = document.getElementById('qty_' + id);
+  if (el) el.textContent = cart[id] || 0;
+  updateCartBadge();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  delete cart[id];
+  const el = document.getElementById('qty_' + id);
+  if (el) el.textContent = 0;
+  updateCartBadge();
+  renderCart();
+}
+
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg = document.getElementById('promoMsg');
+  const found = promos.find(p => p.code === code);
+  if (found) {
+    appliedPromo = found;
+    msg.className = 'promo-msg success';
+    msg.textContent = `✅ ${found.desc}`;
+    renderCart();
+  } else {
+    appliedPromo = null;
+    msg.className = 'promo-msg error';
+    msg.textContent = '❌ Invalid promo code';
+  }
+}
+
+// ======== CHECKOUT ========
+function openCheckout() {
+  if (Object.keys(cart).length === 0) { showToast('Your cart is empty! 🙈'); return; }
+  closeCart();
+  document.getElementById('checkoutModal').classList.add('open');
+  renderBankGrid();
+}
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function switchPayTab(tab) {
+  activePayTab = tab;
+  document.querySelectorAll('.pay-tab').forEach((t,i) => {
+    t.classList.toggle('active', ['card','netbanking','upi'][i] === tab);
+  });
+  document.querySelectorAll('.pay-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('pay' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+}
+
+function renderBankGrid() {
+  const grid = document.getElementById('bankGrid');
+  grid.innerHTML = banks.map(b =>
+    `<div class="bank-option${selectedBank===b?' selected':''}" onclick="selectBank('${b}')">${b}</div>`
+  ).join('');
+}
+
+function selectBank(bank) {
+  selectedBank = bank;
+  renderBankGrid();
+}
+
+function flipCard(toBack) {
+  document.getElementById('cardVisual').classList.toggle('flipped', toBack);
+}
+
+function formatCardNum(input) {
+  let v = input.value.replace(/\D/g,'').slice(0,16);
+  input.value = v.match(/.{1,4}/g)?.join(' ') || v;
+  document.getElementById('cardNumDisplay').textContent = (v+'').padEnd(16,'•').match(/.{1,4}/g).join(' ');
+}
+
+function formatExpiry(input) {
+  let v = input.value.replace(/\D/g,'').slice(0,4);
+  if (v.length >= 2) v = v.slice(0,2) + '/' + v.slice(2);
+  input.value = v;
+}
+
+function processPayment() {
+  if (activePayTab === 'card') {
+    const num = document.getElementById('cardNum').value.replace(/\s/g,'');
+    const name = document.getElementById('cardName').value.trim();
+    const exp = document.getElementById('cardExp').value;
+    const cvv = document.getElementById('cardCvv').value;
+    if (num.length < 16 || !name || exp.length < 5 || cvv.length < 3) {
+      showToast('Please fill all card details 💳'); return;
+    }
+  } else if (activePayTab === 'netbanking') {
+    if (!selectedBank) { showToast('Please select a bank 🏦'); return; }
+  } else {
+    const upi = document.getElementById('upiId').value.trim();
+    if (!upi.includes('@')) { showToast('Please enter valid UPI ID 📱'); return; }
+  }
+
+  // Build order
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+  let subtotal = 0;
+  const orderItems = ids.map(id => {
+    const p = products.find(x => x.id == id);
+    const qty = cart[id];
+    subtotal += p.price * qty;
+    return { ...p, qty, lineTotal: p.price * qty };
+  });
+
+  let discount = 0;
+  if (appliedPromo) {
+    if (appliedPromo.type === 'percent') discount = Math.round(subtotal * appliedPromo.value / 100);
+    else discount = Math.min(appliedPromo.value, subtotal);
+  }
+
+  lastOrder = {
+    id: 'MNK' + Date.now().toString().slice(-8),
+    items: orderItems,
+    subtotal,
+    discount,
+    total: subtotal - discount,
+    promo: appliedPromo ? appliedPromo.code : null,
+    method: activePayTab === 'card' ? 'Credit/Debit Card' : activePayTab === 'netbanking' ? selectedBank + ' (Net Banking)' : document.getElementById('upiId').value,
+  };
+
+  closeCheckout();
+  document.getElementById('successModal').classList.add('open');
+}
+
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('open');
+  cart = {};
+  appliedPromo = null;
+  document.getElementById('promoInput').value = '';
+  document.getElementById('promoMsg').textContent = '';
+  updateCartBadge();
+  renderProducts();
+  showOrderSummary();
+}
+
+function showOrderSummary() {
+  const o = lastOrder;
+  document.getElementById('orderId').textContent = `Order ID: #${o.id}`;
+  document.getElementById('orderItemsList').innerHTML = o.items.map(i =>
+    `<div class="order-item-row"><span>${i.emoji} ${i.name} × ${i.qty}</span><span style="font-weight:800;color:var(--peach);">₹${i.lineTotal}</span></div>`
+  ).join('');
+
+  let meta = `
+    <div class="order-meta-item"><div class="order-meta-label">Subtotal</div><div class="order-meta-value">₹${o.subtotal}</div></div>
+    <div class="order-meta-item"><div class="order-meta-label">Discount</div><div class="order-meta-value" style="color:var(--mint);">-₹${o.discount}</div></div>
+    <div class="order-meta-item"><div class="order-meta-label">Total Paid</div><div class="order-meta-value" style="color:var(--peach);">₹${o.total}</div></div>
+    <div class="order-meta-item"><div class="order-meta-label">Payment</div><div class="order-meta-value" style="font-size:0.85rem;">${o.method}</div></div>`;
+  if (o.promo) meta += `<div class="order-meta-item"><div class="order-meta-label">Promo Used</div><div class="order-meta-value" style="color:var(--mint);">${o.promo}</div></div>`;
+  document.getElementById('orderMeta').innerHTML = meta;
+
+  const os = document.getElementById('orderSummary');
+  os.classList.add('open');
+  os.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ======== ADMIN ========
+function toggleAdmin() {
+  const panel = document.getElementById('adminPanel');
+  panel.classList.toggle('open');
+  renderProducts();
+  renderPromoList();
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach((t,i) => t.classList.toggle('active', ['products','promos'][i] === tab));
+  document.getElementById('adminProducts').style.display = tab === 'products' ? 'block' : 'none';
+  document.getElementById('adminPromos').style.display = tab === 'promos' ? 'block' : 'none';
+  if (tab === 'promos') renderPromoList();
+}
+
+function addProduct() {
+  const name = document.getElementById('pName').value.trim();
+  const price = parseInt(document.getElementById('pPrice').value);
+  const flavor = document.getElementById('pFlavor').value.trim();
+  const color = document.getElementById('pColor').value;
+  const emoji = document.getElementById('pEmoji').value.trim() || '🍿';
+  const stock = parseInt(document.getElementById('pStock').value) || 50;
+
+  if (!name || !price || !flavor) { showToast('Fill in all fields! 📝'); return; }
+
+  if (editingId) {
+    const idx = products.findIndex(p => p.id === editingId);
+    if (idx !== -1) products[idx] = { ...products[idx], name, price, flavor, color, emoji, stock };
+    editingId = null;
+    document.querySelector('#productForm + button').textContent = '+ Add Snack';
+  } else {
+    products.push({ id: Date.now(), name, price, flavor, color, emoji, stock });
+  }
+  saveProducts();
+  ['pName','pPrice','pFlavor','pEmoji','pStock'].forEach(id => document.getElementById(id).value = '');
+  renderProducts();
+  showToast('Snack saved! 🍿');
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pFlavor').value = p.flavor;
+  document.getElementById('pColor').value = p.color;
+  document.getElementById('pEmoji').value = p.emoji;
+  document.getElementById('pStock').value = p.stock;
+  const btn = document.querySelector('#productForm + button');
+  btn.textContent = '💾 Save Changes';
+  document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function deleteProduct(id) {
+  if (!confirm('Delete this snack? 😢')) return;
+  products = products.filter(p => p.id !== id);
+  delete cart[id];
+  saveProducts();
+  updateCartBadge();
+  renderProducts();
+  showToast('Snack removed 🗑️');
+}
+
+function addPromo() {
+  const code = document.getElementById('promoCode').value.trim().toUpperCase();
+  const type = document.getElementById('promoType').value;
+  const value = parseInt(document.getElementById('promoValue').value);
+  const desc = document.getElementById('promoDesc').value.trim();
+  if (!code || !value || !desc) { showToast('Fill all promo fields! 🏷️'); return; }
+  if (promos.find(p => p.code === code)) { showToast('Code already exists!'); return; }
+  promos.push({ code, type, value, desc });
+  savePromos();
+  ['promoCode','promoValue','promoDesc'].forEach(id => document.getElementById(id).value = '');
+  renderPromoList();
+  showToast(`Promo ${code} created! 🎉`);
+}
+
+function deletePromo(code) {
+  promos = promos.filter(p => p.code !== code);
+  savePromos();
+  renderPromoList();
+  showToast('Promo deleted 🗑️');
+}
+
+function renderPromoList() {
+  const list = document.getElementById('promoList');
+  if (promos.length === 0) { list.innerHTML = '<div style="color:#B08060;font-weight:600;margin-top:12px;">No promo codes yet.</div>'; return; }
+  list.innerHTML = promos.map(p =>
+    `<div class="promo-item">
+      <div><div class="promo-code-label">${p.code}</div><div class="promo-desc">${p.desc} (${p.type==='percent'?p.value+'%':'₹'+p.value} off)</div></div>
+      <button class="btn btn-danger btn-sm" onclick="deletePromo('${p.code}')">Delete</button>
+    </div>`
+  ).join('');
+}
+
+// ======== TOAST ========
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ======== INIT ========
+renderProducts();
+updateCartBadge();
+</script>
+</body>
+</html>
